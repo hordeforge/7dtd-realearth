@@ -133,7 +133,7 @@ class ViewerHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         super().end_headers()
 
-    def list_directory(self, path: str) -> None:  # type: ignore[override]
+    def list_directory(self, path: str | os.PathLike[str]) -> None:
         # Disable directory listings: viewer has explicit catalog.json / viewer.json.
         self.send_error(http.HTTPStatus.NOT_FOUND, "Not Found")
         return

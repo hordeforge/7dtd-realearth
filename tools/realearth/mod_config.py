@@ -112,7 +112,7 @@ def _as_finite_float(raw: object, key: str) -> float:
     an install run with a traceback instead of naming the bad member.
     """
     try:
-        value = float(raw)  # type: ignore[arg-type]
+        value = float(raw)  # ty: ignore[invalid-argument-type]
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"manifest {key} must be a number, got {raw!r}") from exc
     if value != value or value in (float("inf"), float("-inf")):
