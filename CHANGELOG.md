@@ -11,7 +11,85 @@ the tools package mirrors it in `tools/realearth/__init__.py` (`__version__`),
 and the release gate requires both to match the tag (`v<version>`) and a dated
 `## [x.y.z]` heading for the tagged version.
 
-## [Unreleased]
+## [0.7.0] - 2026-11-05
+
+### Changed
+
+- **Retargeted to 7 Days to Die V3.4.0 (b10).** `BuildGuard` now accepts the
+  V3.4.0 client assembly (sha256
+  `cb54022ccc862aa673e0ee55dafe67d842b364c80df6916958d171e959656c58`,
+  11980288 bytes) and dedicated assembly (sha256
+  `00a962dbbb5ef1bb454368322221f9eb4148dc2d548ed2b77244f9bda5ecc167`,
+  11752960 bytes); the b18 rows stay as reviewed history. Release identity is
+  dedicated buildid `26310339`, depot manifest `5022117301453546978`, client
+  buildid `26309840`, version tuple `(3,40,10)`.
+- **Every reflection hook target is present on both V3.4.0 assemblies.** All
+  30 required targets were re-checked with `monodis`: height queries, terrain
+  generate, chunk index, player tick and unload, world ready and save,
+  longitude wrap, and the prefab path (`PrefabCache.GetPrefab`,
+  `PrefabInstance::.ctor`, `CopyIntoWorld`). The engine constants the YDim
+  transpiler rewrites are unchanged (`ChunkBlockYDim` 256,
+  `ChunkBlockLayers` 64, `cMaxHeight` 255), so the expand still applies. No
+  V3.4.0 client or dedicated boot has run yet; that live soak is still the
+  open item in [TODO](TODO.md).
+- **No save record version moved.** `main.ttw` 23, `.ttp` 62,
+  `EntityCreationData` 38, `TEFeatureStorage` 20, `Bag` 2 and `Equipment` 6
+  are the b18 values, so a b18 world loads on V3.4.0. The bake defaults now
+  stamp `V.3.4.0` / `V 3.4.0 (b10)` when no client log is available, and a
+  test pins that a b18 `main.ttw` template accepts the V3.4.0 stamp while an
+  older-build stamp is still refused.
+- **Research cross-check refreshed** in
+  [COMPATIBILITY](docs/COMPATIBILITY.md): the two new wire packages, the
+  dynamic-mesh removal, the flat carry capacity and the trader drone dialog
+  have no RealEarth touchpoint.
+
+## [0.6.0] - 2026-10-25
+
+### Changed
+
+- **Retargeted to 7 Days to Die V3.3.0 (b18).** `BuildGuard` now accepts the
+  b18 client and dedicated `Assembly-CSharp.dll` hashes, the V3.2.0 b10
+  dedicated assembly, and keeps the three V3.2.0 b9 rows as reviewed history.
+  `scripts/refresh_build_guard.py` upserts the local installs instead of
+  replacing the whole list, so an older reviewed build is not dropped by a
+  refresh. On b18 the `.ttp` header is 62 (was 59), entity records 38 (was 37),
+  tile-entity storage 20 (was 18), `Bag` 2 (was 1), `Equipment` 6 (was 4) and
+  `Quest.FileVersion` 9 (was 8); `main.ttw` stays 23, the chunk preamble stays
+  47 and the region container is unchanged. b18 reads a b10 world; b10 cannot
+  read a b18 world, so do not move a save back to a 3.2.0 install.
+- **Baked worlds refuse a `main.ttw` version downgrade.** The bake copies a
+  `main.ttw` template and stamps the running client's version; it now reads the
+  template's version first and raises instead of writing an older label over a
+  newer template.
+- **Prefab placement documented against b18.** Stock moved prefab cell storage
+  into `Prefab.CellPool` native blocks. RealEarth's POI path only uses
+  `PrefabCache.GetPrefab` and `PrefabInstance`/`CopyIntoWorld`, whose
+  signatures are unchanged, so nothing in the mod reads a cell; the path is
+  pinned by a test that rejects cell access.
+- **Harmony targets re-checked against the b18 assemblies.** All reflection
+  targets still exist with the same signatures. Two postfix bodies grew
+  (`EntityPlayerLocal.OnEntityUnload`, `GameManager.StartGame`), which does not
+  affect a postfix bind. The b18 live re-soak is still open; the mod's last
+  live bind was on 3.2.0 (b9).
+
+### Fixed
+
+- **Lon/lat HUD XUi patch used a path that no longer exists.** The append
+  targeted `/xui/ruleset/window_group[@name='toolbelt']`, but the shipped
+  `XUi_InGame/xui.xml` has no `ruleset` wrapper (neither b10 nor b18), so the
+  window was never registered. The patch now targets
+  `/xui/window_group[@name='toolbelt']`. A live client is still needed to
+  confirm it renders.
+
+- **Packaging and installs failed on the config writer's Python version.**
+  The install scripts pass the config settings positionally after the flags
+  (`write DEST ROOT --template ... KEY=VALUE`), which older argparse releases
+  (CI's 3.12.3, and 3.11) rejected as unrecognized arguments, exiting 2 before
+  any config was written; `make package` and every install script stopped
+  there. The writer now takes the positional settings from wherever they appear
+  and still exits 2 for a misspelled flag.
+
+## [0.5.2] - 2026-10-15
 
 ### Added
 
@@ -219,6 +297,13 @@ and the release gate requires both to match the tag (`v<version>`) and a dated
   `RealEarth.csproj` for every build.
 
 ### Fixed
+
+- Discover and patch the closed generic water-storage instances, whose open
+  generic definitions were skipped while the expanded block accessors ran.
+
+- Runtime height expansion patches storage constructors and descending layer
+  initializers together, preserving the 64-bit shift masks. Expanded terrain
+  no longer uses stock-sized block and lighting arrays.
 
 - City discovery and POI activation measure distances without overflowing at extreme world coordinates. Sleeper repinning also widens the box-center arithmetic before averaging.
 

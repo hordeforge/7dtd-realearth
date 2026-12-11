@@ -388,7 +388,7 @@ def build_region(
 
     # Also emit unnamed density cores not already listed. Name key is NFC+casefold
     # so an NFD spelling of the same place does not produce a duplicate row.
-    named = {_place_name_key(r["name"]) for r in settlement_rows}
+    named = {_place_name_key(s.name) for s in present}
     for c in cores:
         if _place_name_key(c.name) in named:
             continue

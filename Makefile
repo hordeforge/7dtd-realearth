@@ -79,9 +79,9 @@ WEBMOD_EXPORT_NAME ?= demo
 UV            := uv
 REEARTH       := cd $(TOOLS) && $(UV) run --locked python -m realearth.cli
 PYTEST        := cd $(TOOLS) && $(UV) run --locked --extra dev python -m pytest
-# Python gate: ruff (lint), black (format), mypy (types). scripts/ holds the
+# Python gate: ruff (lint), black (format), ty (types). scripts/ holds the
 # standalone helpers CI also runs. ruff/black cover realearth, tests and
-# ../scripts; mypy's path set lives in tools/pyproject.toml ([tool.mypy]
+# ../scripts; the TY recipes keep the same two scopes (realearth and ../scripts
 # files) so every invocation checks the same modules.
 PY_SOURCES    := realearth tests ../scripts
 RUFF          := cd $(TOOLS) && $(UV) run --locked --extra dev ruff check $(PY_SOURCES)
@@ -90,7 +90,7 @@ RUFF          := cd $(TOOLS) && $(UV) run --locked --extra dev ruff check $(PY_S
 # (line-length 100 -> default 88), so the gate stops enforcing the declared
 # format while still passing.
 BLACK         := cd $(TOOLS) && $(UV) run --locked --extra dev black --check --config pyproject.toml $(PY_SOURCES)
-MYPY          := cd $(TOOLS) && $(UV) run --locked --extra dev mypy realearth ../scripts
+TY          := cd $(TOOLS) && $(UV) run --locked --extra dev ty check realearth ../scripts
 
 # GitHub YAML the yamllint gate covers. Keep in step with what CI lints.
 YAML          := .github/dependabot.yml .github/workflows/ci.yml .github/workflows/release.yml
@@ -151,7 +151,7 @@ help:
 	@echo "    make test-height        Height mod + height-test map tests only"
 	@echo "    make test-fast          Quick subset (coords, height, tiles)"
 	@echo "    Single test: cd tools && uv run --locked --extra dev pytest tests/test_coords.py -k name"
-	@echo "    make lint               Ruff + black --check + mypy over tools/ and scripts/"
+	@echo "    make lint               Ruff + black --check + ty over tools/ and scripts/"
 	@echo "    make lint-shell         ShellCheck over scripts/*.sh (CI gate)"
 	@echo "    make lint-yaml          yamllint over the GitHub workflows (CI gate)"
 	@echo ""
@@ -160,7 +160,7 @@ help:
 	@echo "    make lint-yaml          yamllint over the GitHub workflows"
 	@echo "    make artifacts-drill    backup/restore roundtrip on a sandbox tree"
 	@echo "    make test               full pytest suite (CI runs it, not test-fast)"
-	@echo "    make lint               ruff + black + mypy (CI: make -C tools lint)"
+	@echo "    make lint               ruff + black + ty (CI: make -C tools lint)"
 	@echo "    make viewer-lint webmod-lint html-lint   tsc/oxlint/vnu gates"
 	@echo ""
 	@echo "  Viewer"
@@ -353,7 +353,7 @@ test-one:
 lint lint-python:
 	@$(RUFF)
 	@$(BLACK)
-	@$(MYPY)
+	@$(TY)
 
 # ShellCheck gate over scripts/*.sh. CI runs this on every push; run it
 # before committing script edits so failures do not surface only after push.
