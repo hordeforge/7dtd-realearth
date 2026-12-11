@@ -38,7 +38,7 @@ Workspace root guide: [`hordeforge/.github` MODDING_BEST_PRACTICES.md](https://g
 make help
 make setup                 # uv sync tools + check game path
 make test                  # Python tests
-make lint                  # Ruff + black --check (tools/, scripts/) + mypy (tools/realearth, scripts/)
+make lint                  # Ruff + black --check (tools/, scripts/) + ty (tools/realearth, scripts/)
 make lint-shell            # ShellCheck over scripts/*.sh
 make lint-yaml             # yamllint over the .github/ workflows
 make test-mp               # multiplayer origin/bubble unit tests
@@ -114,3 +114,7 @@ analysis, and engine cost/loop RE. This repo owns the RealEarth terrain/streamin
 it does not host stock-game RE docs or dumpers. When RE is needed, add it
 under `../7dtd-engine-research/` and link back. How to RE:
 [`../7dtd-engine-research/docs/meta/re-methodology.md`](../7dtd-engine-research/docs/meta/re-methodology.md).
+
+## Python type checking
+
+Use `ty` for local Python type checking. Run `uvx ty check` on the relevant paths from the project root, or `uv run ty check` if the project already pins `ty`.

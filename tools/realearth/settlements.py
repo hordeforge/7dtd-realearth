@@ -169,8 +169,8 @@ def edge_radius_m_from_properties(props: JsonDict, lon: float, lat: float) -> fl
     s = _prop_float(props, "south", "min_lat", "lat_min")
     e = _prop_float(props, "east", "max_lon", "lon_max")
     n = _prop_float(props, "north", "max_lat", "lat_max")
-    if None not in (w, s, e, n):
-        return edge_radius_m_from_bbox(w, s, e, n, center_lon=lon, center_lat=lat)  # type: ignore[arg-type]
+    if w is not None and s is not None and e is not None and n is not None:
+        return edge_radius_m_from_bbox(w, s, e, n, center_lon=lon, center_lat=lat)
     return None
 
 
