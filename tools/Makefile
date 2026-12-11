@@ -16,7 +16,7 @@ PYTEST := $(UV) run --locked --extra dev python -m pytest
 # tool invocation stays on uv.lock, never a fresh resolution.
 RUFF := $(UV) run --locked --extra dev ruff check realearth tests ../scripts
 BLACK := $(UV) run --locked --extra dev black --check --config pyproject.toml realearth tests ../scripts
-MYPY := $(UV) run --locked --extra dev mypy realearth ../scripts
+TY := $(UV) run --locked --extra dev ty check realearth ../scripts
 
 help:
 	@echo "RealEarth tools/: Python pipeline"
@@ -34,7 +34,7 @@ help:
 	@echo "  make sample-chunk       Sample Streamed chunk (demo pack)"
 	@echo "  make serve              Web viewer on :8765"
 	@echo "  make lint               ruff + black (realearth, tests, ../scripts);"
-	@echo "                          mypy strict over tools/pyproject [tool.mypy] files"
+	@echo "                          ty check over realearth/ and scripts/"
 	@echo "  make info               realearth info"
 	@echo "  make clean              pycache / pytest cache"
 	@echo ""
@@ -88,7 +88,7 @@ serve:
 lint:
 	$(RUFF)
 	$(BLACK)
-	$(MYPY)
+	$(TY)
 
 info:
 	$(REEARTH) info
