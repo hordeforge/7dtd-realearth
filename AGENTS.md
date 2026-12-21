@@ -1,6 +1,6 @@
 # AGENTS.md - 7dtd-realearth (RealEarth)
 
-**1:1-scale real-world Earth** project for **7 Days to Die V3.4.0** (b10):
+**1:1-scale real-world Earth** project for **7 Days to Die V3.5.0** (b16) on the dedicated server (Steam client still V3.4.0 b10):
 elevation, landcover heuristics, density/cities, tile streaming, longitude wrap,
 globe-style map, and optional **YDim expand**.
 

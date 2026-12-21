@@ -3,7 +3,7 @@
 **Owns:** what is still missing to implement, and **which 7D API** (XPath, IModApi, Harmony, XUi, WebMod, binary expand, bake, pipeline).  
 **Not:** compact status dashboard ([MODIFICATIONS](MODIFICATIONS.md)); stock limit map ([ENGINE_LIMITATIONS](ENGINE_LIMITATIONS.md)). Hub: [INDEX](INDEX.md).
 
-Prefer the **shallowest** API (workspace [MODDING_BEST_PRACTICES](../../MODDING_BEST_PRACTICES.md)). Harmony targets: rediscover after each TFP patch; the last live binding (V3.2.0 b9) is recorded in the "Harmony currently" section below, and every target was re-checked against the V3.3.0 b18 assemblies. ([terrain-height](../../7dtd-engine-research/docs/world/terrain-height.md)).
+Prefer the **shallowest** API (workspace [MODDING_BEST_PRACTICES](../../MODDING_BEST_PRACTICES.md)). Harmony targets: rediscover after each TFP patch; the last live binding (V3.2.0 b9) is recorded in the "Harmony currently" section below, and every target was re-checked against the V3.5.0 b16 dedicated assembly (and earlier b18/V3.4.0 assemblies). ([terrain-height](../../7dtd-engine-research/docs/world/terrain-height.md)).
 
 **Rule of thumb:** XML for data tables · IModApi for session/commands · Harmony for height/gen/tick · binary expand for YDim · packs for DEM. Never a second Harmony; never private per-client origins.
 

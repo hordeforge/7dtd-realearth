@@ -11,6 +11,44 @@ the tools package mirrors it in `tools/realearth/__init__.py` (`__version__`),
 and the release gate requires both to match the tag (`v<version>`) and a dated
 `## [x.y.z]` heading for the tagged version.
 
+## [0.8.0] - 2026-12-21
+
+### Changed
+
+- **Retargeted to 7 Days to Die V3.5.0 (b16) on the dedicated server.**
+  `BuildGuard` now accepts the V3.5.0 b16 dedicated assembly (sha256
+  `1c29d6724fb11d904658e9b3a866243f160f1810b9e2a4d4d861612a48fe667a`,
+  11809792 bytes). The V3.4.0 and b18 rows stay as reviewed history. The
+  Steam client is still V3.4.0 (b10) and was not re-extracted, so its last
+  known hash (`cb54022ccc862aa673e0ee55dafe67d842b364c80df6916958d171e959656c58`,
+  11980288 bytes) stays and no V3.5.0 client hash is claimed. Release
+  identity is dedicated buildid `27247313`, depot manifest
+  `6598697385532241772`, version tuple `(3,50,16)`.
+- **All 30 reflection hook targets are present on the V3.5.0 dedicated
+  assembly.** Re-checked with `monodis` on 2026-12-21: height queries,
+  terrain generate, chunk index, player tick and unload, world ready/save,
+  clamp, and the prefab path (`PrefabCache.GetPrefab`,
+  `PrefabInstance::.ctor`, `CopyIntoWorld`) are present with the same
+  signatures as V3.4.0 b10. The engine constants the YDim transpiler
+  rewrites are unchanged (`ChunkBlockYDim` 256, `ChunkBlockLayers` 64,
+  `cMaxHeight` 255), so the expand still applies. No V3.5.0 mod boot has
+  run yet; the live soak remains open.
+- **No save record version moved.** `main.ttw` 23, `.ttp` 62,
+  `EntityCreationData` 38, `TEFeatureStorage` 20, `Bag` 2 and `Equipment` 6
+  are the b10 values, so a b10 world loads on V3.5.0. The bake defaults
+  stay `V.3.4.0` / `V 3.4.0 (b10)` while the Steam client is still V3.4.0
+  b10.
+- **Research cross-check refreshed** in
+  [COMPATIBILITY](docs/COMPATIBILITY.md): the registered wire package set is
+  unchanged (190 ids) but `NetPackageAddRemoveBuff` gained a trailing
+  `instigatorItemName` string (no RealEarth touchpoint), chunk regeneration
+  diagnostics were reworked, `ftw` became `lcg`, error logs moved to coded
+  `Log.Exception` calls, and five `Data/Config` files changed.
+- **Build guard refresh tool labels the installs separately.**
+  `scripts/refresh_build_guard.py` uses separate client and dedicated labels
+  and accepts `RE_CLIENT_DIR` / `RE_DEDI_DIR`, so a lagging client cannot
+  mislabel the dedicated hash.
+
 ## [0.7.0] - 2026-11-05
 
 ### Changed

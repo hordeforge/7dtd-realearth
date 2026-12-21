@@ -709,7 +709,9 @@ def test_build_guard_fail_closed_unknown_build():
     modapi = _read("ModApi.cs")
     assert "BuildGuard.Init" in modapi
     assert "EnforceInjectGate" in modapi
-    # reviewed hashes present: current pin (V3.4.0) plus reviewed history (b18, b10, b9)
+    # reviewed hashes present: current pin (V3.5.0 dedicated) plus reviewed
+    # history (V3.4.0 client and dedi, b18, b10, b9)
+    assert "V3.5.0 (b16) live dedi" in src
     assert "V3.4.0 (b10) live dedi" in src
     assert "V3.4.0 (b10) live client" in src
     assert "V3.3.0 (b18) live dedi" in src
@@ -717,7 +719,8 @@ def test_build_guard_fail_closed_unknown_build():
     assert "V3.2.0 (b10) live dedi" in src
     assert "V3.2.0 (b9) stock" in src
     assert "V3.2.0 (b9) live" in src
-    # the V3.4.0 dedicated and client hashes from the release identity table
+    # the V3.5.0 dedicated and V3.4.0 client hashes from the identity table
+    assert "1c29d6724fb11d904658e9b3a866243f160f1810b9e2a4d4d861612a48fe667a" in src
     assert "00a962dbbb5ef1bb454368322221f9eb4148dc2d548ed2b77244f9bda5ecc167" in src
     assert "cb54022ccc862aa673e0ee55dafe67d842b364c80df6916958d171e959656c58" in src
     # config default: refuse unknown builds

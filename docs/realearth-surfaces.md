@@ -11,7 +11,7 @@
 **Product hub:** [`INDEX.md`](INDEX.md).  
 **Status:** [`MODIFICATIONS.md`](MODIFICATIONS.md) only.
 
-**Pin note (2026-10-24):** live dedi stock `ChunkBlockYDim=256`; the product expand hot-patches it to 32768 at boot, and Steam Verify does not undo that (no DLL is written). The IL values below were spot-checked against the V3.3.0 b18 dumps (`Chunk.GetBlock` 100, `ChunkBlockLayer.GetAt` 16, `World.GetHeightAt` 22, `World.GetTerrainHeight` 19, `GameManager.GetPersistentPlayerList` 3, `Prefab.CopyIntoLocal` 680, Origin `67600`); save versions that moved are called out in §5.3.
+**Pin note (2026-10-24; height constants re-checked on V3.5.0 b16 dedicated 2026-12-21):** live dedi stock `ChunkBlockYDim=256`; the product expand hot-patches it to 32768 at boot, and Steam Verify does not undo that (no DLL is written). The IL values below were spot-checked against the V3.3.0 b18 dumps (`Chunk.GetBlock` 100, `ChunkBlockLayer.GetAt` 16, `World.GetHeightAt` 22, `World.GetTerrainHeight` 19, `GameManager.GetPersistentPlayerList` 3, `Prefab.CopyIntoLocal` 680, Origin `67600`); save versions that moved are called out in §5.3.
 
 ## 0. What this document closes
 

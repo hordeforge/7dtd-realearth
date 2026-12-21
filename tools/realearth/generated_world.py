@@ -116,6 +116,9 @@ def write_checksums(world_dir: Path, names: list[str]) -> None:
 
 
 # Fallback when client logs are missing (must match installed Steam major).
+# The Steam client is still V3.4.0 b10 (2026-12-21) while the dedicated
+# install is V3.5.0 b16, so the fallback stays on the client build until
+# Steam updates the client; V3.5.0 did not move a save record version.
 _DEFAULT_MAP_INFO_VERSION = "V.3.4.0"
 _HASH_BLOCK_BYTES = 1 << 20
 _DEFAULT_TTW_VERSION = "V 3.4.0 (b10)"
@@ -132,7 +135,7 @@ def _ttw_version_key(raw: bytes | str) -> tuple[int, int, int, int] | None:
     """Comparable (major, minor, patch, build) for a main.ttw version string, or None.
 
     main.ttw stores the display form (``V 3.4.0 (b10)``) as a length-prefixed
-    string; the WorldState body layout is unchanged across b18/V3.4.0, and
+    string; the WorldState body layout is unchanged across b18/V3.4.0/V3.5.0, and
     the version string is the only marker that says which build wrote it.
     """
     text = raw.decode("ascii", "replace") if isinstance(raw, bytes) else raw
@@ -214,8 +217,8 @@ def write_ttw_with_version(path: Path, template: Path, version: str) -> None:
     Refuses a downgrade stamp: a main.ttw written by a newer build carries that
     build's version string, and labeling it with an older version would claim a
     file the older build cannot have produced. WorldState itself is version 23
-    in b18 and V3.4.0, and every entity/tile-entity/`.ttp` record version is
-    unchanged, so a b18 world loads on V3.4.0. A downgrade to a 3.2.0 build is
+    in b18, V3.4.0 and V3.5.0, and every entity/tile-entity/`.ttp` record version is
+    unchanged, so a b18 world loads on V3.4.0 and V3.5.0. A downgrade to a 3.2.0 build is
     still one-way (that build cannot read the b18-era records), so it is never
     attempted, only refused.
     """

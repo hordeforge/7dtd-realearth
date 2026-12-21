@@ -135,7 +135,9 @@ heights that stock cannot represent (see §8).
   `EntityCreationData` 38, tile-entity storage 20, `Bag` 2, `Equipment` 6,
   `.ttp` 62. b18 reads a b10 world; a b18 world is unreadable by b10, so a
   downgrade must be refused rather than attempted (RealEarth's bake refuses a
-  `main.ttw` version downgrade; the game itself has no downgrade path). See
+  `main.ttw` version downgrade; the game itself has no downgrade path).
+  V3.5.0 did not move any of these versions, so a b10 or b18 world loads on
+  b16. See
   [`save-region.md`](../../7dtd-engine-research/docs/world/save-region.md).
 - **Session snapshot:** `Mods/RealEarth/Config/realearth.session.json` records
   the absolute Earth origin (`absoluteX/absoluteZ`, scope). It is written on

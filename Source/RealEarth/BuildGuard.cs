@@ -14,11 +14,11 @@ namespace RealEarth
     ///
     /// The list means "hooks were verified against this exact assembly", not
     /// "this is the current build". Rows therefore stay after a retarget: the
-    /// b9, b10 and b18 rows below are reviewed history, and the V3.4.0 rows
-    /// are the current pin (docs/GAME_VERSION.md). The V3.4.0 client and
-    /// dedicated bindings were checked against the installed assemblies
-    /// (every reflection hook target present, monodis, 2026-11-05); no
-    /// V3.4.0 mod boot has run yet.
+    /// b9, b10, b18 and V3.4.0 rows below are reviewed history. The V3.5.0
+    /// (b16) dedicated row is the current pin (docs/GAME_VERSION.md),
+    /// verified by the 30 reflection hook target checks on 2026-12-21. The
+    /// Steam client is still V3.4.0 (b10) and was not re-extracted, so no
+    /// V3.5.0 client row exists; no V3.5.0 mod boot has run yet.
     /// </summary>
     public static class BuildGuard
     {
@@ -26,6 +26,7 @@ namespace RealEarth
         static readonly Dictionary<string, string> ReviewedBuilds =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
+                {"1c29d6724fb11d904658e9b3a866243f160f1810b9e2a4d4d861612a48fe667a", "V3.5.0 (b16) live dedi"},
                 {"cb54022ccc862aa673e0ee55dafe67d842b364c80df6916958d171e959656c58", "V3.4.0 (b10) live client"},
                 {"00a962dbbb5ef1bb454368322221f9eb4148dc2d548ed2b77244f9bda5ecc167", "V3.4.0 (b10) live dedi"},
                 {"fceec27300ffd3a1f97b097e43b60f3b07597f441e7ecbc6e1b59eebb234c705", "V3.3.0 (b18) live client"},
