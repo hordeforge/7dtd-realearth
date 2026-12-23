@@ -32,7 +32,7 @@ jobs:
           # Cache uv wheels/venv between runs (default on hosted runners; pinned here
           # so self-hosted forks keep it too).
           enable-cache: true
-      # esbuild/tsc/oxlint/tsgolint/anti-slop/vnu toolchain for the build-*.sh
+      # esbuild/lint plugin/vnu toolchain for the build-*.sh
       # and lint-*.sh scripts; key hashes the shared pin file, the lockfile
       # that fixes the resolved artifacts, and the scripts that consume them,
       # so a version bump invalidates it.
@@ -60,13 +60,14 @@ jobs:
       # inside the job timeout. test-fast stays the local edit loop.
       - run: make test
       - run: make -C tools lint
-      # The lint scripts install oxlint, tsc and vnu into a shared cache at
-      # pinned versions; the runner preinstalls node and java, but not bun.
+      # The lint scripts run bun check and bun lint and install their plugins
+      # and vnu into a shared cache at pinned versions; the runner preinstalls
+      # node and java, but not bun.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2.2.0
         with:
-          # Pin the bun runtime (bunx resolves esbuild/tsc/oxlint through it);
+          # Pin the bun runtime (it is the type checker and the linter);
           # unpinned, every CI run picks up whatever bun released that day.
-          bun-version: "1.4.2"
+          bun-version: "1.5.0"
       - run: bash scripts/lint-viewer.sh
       - run: bash scripts/lint-webmod.sh
       - run: bash scripts/lint-html.sh

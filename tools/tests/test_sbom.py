@@ -72,9 +72,6 @@ def test_every_js_pin_is_inventoried(doc: dict) -> None:
     # of files, not packages, and ride along as checksums.
     for pin in (
         "esbuild",
-        "typescript",
-        "oxlint",
-        "oxlint-tsgolint",
         "@oxlint/plugins",
         "@rikalabs/oxlint-standards",
         "@types/three",
@@ -124,9 +121,6 @@ def test_npm_versions_come_from_the_pins_file(doc: dict) -> None:
     assert pins, "no pins parsed from toolchain-versions.env"
     expected = {
         "npm:esbuild": pins["ESBUILD_VERSION"],
-        "npm:typescript": pins["TSC_VERSION"],
-        "npm:oxlint": pins["OXLINT_VERSION"],
-        "npm:oxlint-tsgolint": pins["OXLINT_TSGOLINT_VERSION"],
         "npm:@oxlint/plugins": pins["OXLINT_PLUGINS_VERSION"],
         "npm:@rikalabs/oxlint-standards": pins["OXLINT_STANDARDS_VERSION"],
         "npm:@types/three": pins["THREE_TYPES_VERSION"],

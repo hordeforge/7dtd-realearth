@@ -40,7 +40,7 @@ webmod/
   build/             build output + exported pack data (git-ignored)
 scripts/
   build-webmod.sh    esbuild -> webmod/build/bundle.js + styling.css + smoke test
-  lint-webmod.sh     tsc --noEmit + oxlint (anti-slop + strict, deny warnings)
+  lint-webmod.sh     bun check + bun lint (anti-slop + strict, deny warnings)
 ```
 
 The build output lives under `webmod/build` (inside this tracked tree): a
@@ -50,12 +50,12 @@ name (see `scripts/package_mod.sh`).
 
 ## Build / lint / export
 
-No `package.json`/`node_modules` are tracked; tsc/esbuild/oxlint run through
-`bunx` with versions pinned inside the scripts (same policy as
+No `package.json`/`node_modules` are tracked; esbuild and the lint plugins
+install at the versions pinned in `scripts/toolchain-versions.env` (same policy as
 `../zdtd-server-server/scripts/lint-webui.sh`).
 
 ```bash
-make webmod-lint            # tsc --strict + oxlint, warnings fail
+make webmod-lint            # strict bun check + bun lint, warnings fail
 make webmod-export          # export demo pack into webmod/build/data/demo
 make webmod                 # bundle webmod/build/bundle.js + copy styling.css
 make package                # packages it as dist/RealEarth/WebMod/

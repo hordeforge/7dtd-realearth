@@ -35,9 +35,6 @@ from shutil import copyfileobj
 # Toolchain pins recorded in the buildinfo sidecar.
 RECORDED_PINS = (
     "ESBUILD_VERSION",
-    "TSC_VERSION",
-    "OXLINT_VERSION",
-    "OXLINT_TSGOLINT_VERSION",
     "OXLINT_PLUGINS_VERSION",
     "OXLINT_STANDARDS_VERSION",
     "ANTI_SLOP_SHA",

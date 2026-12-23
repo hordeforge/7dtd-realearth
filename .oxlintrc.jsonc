@@ -1,5 +1,5 @@
 {
-  // oxlint config for the RealEarth map viewer TypeScript sources
+  // bun lint config for the RealEarth map viewer TypeScript sources
   // (viewer/src, scripts/lint-viewer.sh, `make viewer-lint`).
   //
   // Target: viewer/src/*.ts, compiled by scripts/build-viewer.sh (esbuild)
@@ -13,15 +13,13 @@
   // mirroring .oxlintrc.webmod.jsonc (same provenance and thresholds). The
   // @rikalabs/* custom rules come from that package's plugin via jsPlugins;
   // scripts/lint-viewer.sh installs it into a cache dir (version pinned
-  // there) and runs oxlint against a copy of this config sitting next to the
-  // plugin, because oxlint resolves jsPlugins relative to the config file's
+  // there) and runs bun lint against a copy of this config sitting next to the
+  // plugin, because jsPlugins resolve relative to the config file's
   // directory. Warnings and errors are both enforced (--deny-warnings).
   //
   // Type-aware: options.typeAware enables the typescript/* rules that need
   // real type info (no-floating-promises, no-misused-promises,
-  // no-unsafe-type-assertion, ...). oxlint runs those through the separate
-  // `oxlint-tsgolint` binary, which lint-viewer.sh installs alongside the
-  // plugin (version pinned there) and puts on PATH.
+  // no-unsafe-type-assertion, ...).
   //
   // Deliberate deviations from the webmod sibling config (kept, with reason):
   //   * unicorn/prefer-top-level-await on + node/no-top-level-await off:
@@ -132,7 +130,7 @@
     "promise/always-return": "off", // baseline: off
     "typescript/no-unnecessary-boolean-literal-compare": "off", // baseline: off
     "require-yield": "off", // baseline: off
-    // ---- strict-core typescript/* (type-aware entries need options.typeAware + tsgolint) ----
+    // ---- strict-core typescript/* (type-aware entries need options.typeAware) ----
     "typescript/consistent-type-imports": "error",
     "typescript/no-misused-promises": "error",
     "typescript/use-unknown-in-catch-callback-variable": "error",

@@ -47,7 +47,7 @@ make install               # build + install mod (hot-patches YDim expand at boo
 make package               # dist/RealEarth + deterministic RealEarth-v*.zip (+ WebMod webui)
 make demo                  # synthetic demo region pack
 make viewer && make viewer-build && make serve  # web map viewer (TS sources)
-make viewer-lint webmod-lint html-lint  # CI gates: tsc --strict + oxlint, W3C vnu (also viewer-smoke)
+make viewer-lint webmod-lint html-lint  # CI gates: strict bun check + bun lint, W3C vnu (also viewer-smoke)
 make check
 make clean
 ```

@@ -102,9 +102,6 @@ def toolchain_packages() -> list[dict[str, Any]]:
     }
     npms = [
         ("esbuild", "ESBUILD_VERSION", False),
-        ("typescript", "TSC_VERSION", False),
-        ("oxlint", "OXLINT_VERSION", False),
-        ("oxlint-tsgolint", "OXLINT_TSGOLINT_VERSION", False),
         ("@oxlint/plugins", "OXLINT_PLUGINS_VERSION", False),
         ("@rikalabs/oxlint-standards", "OXLINT_STANDARDS_VERSION", False),
         ("@types/three", "THREE_TYPES_VERSION", False),
@@ -130,8 +127,8 @@ def toolchain_packages() -> list[dict[str, Any]]:
             ]
         else:
             comment = (
-                "build/lint toolchain installed from scripts/js-toolchain.lock "
-                "(or bunx); version-pinned in scripts/toolchain-versions.env; "
+                "build/lint toolchain installed from scripts/js-toolchain.lock; "
+                "version-pinned in scripts/toolchain-versions.env; "
                 "not shipped in release artifacts"
             )
             checksums = []
@@ -155,7 +152,7 @@ def toolchain_packages() -> list[dict[str, Any]]:
 
 
 def _anti_slop_package(pins: dict[str, str]) -> list[dict[str, Any]]:
-    """The anti-slop oxlint plugin: git-pinned source, not an npm release."""
+    """The anti-slop lint plugin: git-pinned source, not an npm release."""
     commit = pins.get("ANTI_SLOP_SHA")
     if not commit:
         return []
@@ -168,7 +165,7 @@ def _anti_slop_package(pins: dict[str, str]) -> list[dict[str, Any]]:
             "downloadLocation": (f"https://github.com/dmmulroy/anti-slop/archive/{commit}.tar.gz"),
             "licenseConcluded": "NOASSERTION",
             "comment": (
-                "oxlint plugin source vendored into the lint toolchain cache by "
+                "lint plugin source vendored into the lint toolchain cache by "
                 "scripts/install-js-toolchain.sh; not shipped in release artifacts"
             ),
             "checksums": ([{"algorithm": "SHA256", "checksumValue": sha256}] if sha256 else []),

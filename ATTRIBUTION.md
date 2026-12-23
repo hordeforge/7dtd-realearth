@@ -48,14 +48,14 @@ The mod DLL itself links only game-shipped assemblies (Assembly-CSharp,
 UnityEngine, 0-Harmony); those remain governed by The Fun Pimps' terms above.
 Python pipeline dependencies (offline tooling, not shipped in the mod zip) are
 locked with hashes in `tools/uv.lock` and inventoried in the same SBOM. The JS
-build/lint toolchain (tsc, esbuild, vnu, three, @types/three, the oxlint
-plugins and the tsgolint backend) is version-pinned in
+build/lint toolchain (esbuild, vnu, three, @types/three and the lint
+plugins) is version-pinned in
 `scripts/toolchain-versions.env` and installed from `scripts/js-toolchain.lock`,
 which carries the sha512 of every resolved artifact, and the build/lint scripts
 run those binaries from that install. Two pieces sit outside the lock by
-design: the oxlint core binary, which `bunx` fetches at the pinned
-`OXLINT_VERSION`, and the vendored anti-slop lint plugin, pinned by commit and
-sha256 in the same env file.
+design: Bun itself, whose `bun check` and `bun lint` are the type checker and
+linter (CI pins the version), and the vendored anti-slop lint plugin, pinned by
+commit and sha256 in the same env file.
 
 ## Game
 

@@ -1,15 +1,15 @@
 {
   // Strict TypeScript for the RealEarth webmod (webmod/src). Compiled by
   // scripts/build-webmod.sh (esbuild) and type-gated by scripts/lint-webmod.sh
-  // (tsc --noEmit, pinned TSC_VERSION). No package.json/node_modules tracked:
-  // tsc/esbuild/oxlint run through bunx with versions pinned in
+  // (bun check). No package.json/node_modules tracked:
+  // esbuild and the lint plugins install at the versions pinned in
   // scripts/toolchain-versions.env (same policy as
   // ../zdtd-server/scripts/lint-webui.sh).
   //
   // The bundle runs inside the stock 7dtd dashboard, which injects its own
   // React as a component prop (WebMod contract, see webmod/README.md). The
   // sources therefore use React.createElement without importing react, and
-  // "types": [] keeps the DOM lib only, so tsc needs no npm type packages.
+  // "types": [] keeps the DOM lib only, so the check needs no npm type packages.
   "compilerOptions": {
     "target": "es2022",
     "module": "esnext",

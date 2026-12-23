@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
 # Gate the map viewer TypeScript sources (viewer/src):
-#   1. tsc --noEmit: the type gate (tsc --strict per viewer/tsconfig.json,
-#      pinned TSC_VERSION; @types/three covers globe.ts's runtime importmap
-#      import of three).
-#   2. oxlint over the .ts sources with the anti-slop + strict rule set in
+#   1. bun check: the type gate (strict per viewer/tsconfig.json; @types/three
+#      covers globe.ts's runtime importmap import of three).
+#   2. bun lint over the .ts sources with the anti-slop + strict rule set in
 #      .oxlintrc.jsonc (warnings fail via --deny-warnings). The config enables
-#      options.typeAware, so oxlint also runs the typescript/* type-aware
-#      rules through the oxlint-tsgolint binary.
+#      options.typeAware for the typescript/* rules that need types.
 #
 # The pins live in scripts/toolchain-versions.env, the single source of truth
 # shared by every build/lint script; the resolved artifacts are recorded (with
 # hashes) in scripts/js-toolchain.lock and installed by
-# scripts/install-js-toolchain.sh, which tsc runs from so the type gate uses
-# the hash-verified artifact. oxlint itself is not in the lock and comes through
-# bunx at the pinned version.
-# Override locally: TSC_VERSION=5.9.3 bash scripts/lint-viewer.sh
+# scripts/install-js-toolchain.sh. The type checker and the linter are part of
+# bun, which CI pins.
 #
-# Requires: bun (bunx).
+# Requires: bun 1.5 or later.
 
 set -euo pipefail
 
@@ -41,8 +37,7 @@ src_dir="$root/viewer/src"
 
 # 1. Toolchain: the @rikalabs plugin, the vendored dmmulroy/anti-slop plugin
 #    source (pinned by ANTI_SLOP_SHA, the project is vendored source, not an
-#    npm package), oxlint-tsgolint (the type-aware backend), typescript,
-#    @types/three (globe.ts's importmap import of three), three itself and
+#    npm package), @types/three (globe.ts's importmap import of three), three itself and
 #    vnu-jar, all installed from the committed lockfile with hash
 #    verification. The same cache dir also serves build-viewer.sh,
 #    build-webmod.sh, lint-webmod.sh and the HTML gate.
@@ -61,17 +56,14 @@ grep -q "\"three\": \"$THREE_VERSION\"" "$root/viewer/package.json" ||
     exit 1
   }
 
-# 2. Type check (tsc --strict per viewer/tsconfig.json) with the lock-verified
-#    tsc. Module resolution walks up from viewer/src, so a symlink from
+# 2. Type check (strict per viewer/tsconfig.json). Module resolution walks up from viewer/src, so a symlink from
 #    viewer/node_modules to the cache's node_modules exposes @types/three
 #    without vendoring anything.
 ln -sfn "$cache_dir/node_modules" "$root/viewer/node_modules"
-"$cache_dir/node_modules/.bin/tsc" -p "$root/viewer/tsconfig.json" --noEmit
+bun check --no-script -p "$root/viewer/tsconfig.json"
 
 cp "$root/.oxlintrc.jsonc" "$cache_dir/oxlintrc.jsonc"
 cd "$cache_dir"
-# tsgolint is not on the user's PATH; oxlint finds it via PATH lookup.
-PATH="$cache_dir/node_modules/.bin:$PATH" \
-  bunx "oxlint@$OXLINT_VERSION" --config oxlintrc.jsonc --deny-warnings "$src_dir"
+bun lint --no-script --config oxlintrc.jsonc --deny-warnings "$src_dir"
 
-echo "realearth: lint-viewer: tsc type-check and oxlint ok"
+echo "realearth: lint-viewer: type check and lint ok"
