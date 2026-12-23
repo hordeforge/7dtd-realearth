@@ -7,7 +7,7 @@ runs from the repo root and is what CI does.
 
 | Tool | Needed for | Pin |
 |---|---|---|
-| [uv](https://github.com/astral-sh/uv) | every Python command (`make setup`, `make test`, `make lint`) | `>=0.12` (`tools/pyproject.toml [tool.uv]`) |
+| [uv](https://github.com/astral-sh/uv) | every Python command (`make setup`, `make test`, `make lint`) | `>=0.14` (`tools/pyproject.toml [tool.uv]`) |
 | .NET SDK 8 | `make build` and the C# mod only | `8.0.400` (`global.json`) |
 | bun 1.5.0 | viewer and webmod build, type check and lint | `1.5.0` (CI); the lint scripts install their plugins and vnu at the pins in `scripts/toolchain-versions.env` |
 | shellcheck, yamllint | `make lint-shell`, `make lint-yaml` | any recent release |

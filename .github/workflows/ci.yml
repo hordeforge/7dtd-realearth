@@ -28,7 +28,7 @@ jobs:
           # Pin the uv binary itself (the action otherwise installs whatever
           # is latest at run time). Matches tools/pyproject.toml
           # required-version; bump both together.
-          version: "0.12.6"
+          version: "0.14.0"
           # Cache uv wheels/venv between runs (default on hosted runners; pinned here
           # so self-hosted forks keep it too).
           enable-cache: true
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: "0.12.6"
+          version: "0.14.0"
           enable-cache: true
       - run: make coverage
       - run: cd tools && uv run --locked --extra dev python ../scripts/coverage_badge.py "$RUNNER_TEMP/coverage.svg"
