@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.4", "coverage>=7.6", "black>=24.3", "ty==1.3.0"]
+dev = ["pytest>=8.0", "ruff>=0.17.8", "coverage>=7.6", "ty==1.5.0"]
 gis = ["rasterio>=1.3"]
 # Live Assembly-CSharp.dll metadata audit (`realearth engine-audit`); without
 # it the audit falls back to documented 3.0.1 defaults.
@@ -88,9 +88,10 @@ extend-select = [
 # signature beats a rename that callers cannot see.
 "realearth/viewer_server.py" = ["A002"]
 
-[tool.black]
-line-length = 100
-target-version = ["py311"]
+# uv check covers this directory. The Makefiles run ty over ../scripts too: an
+# `include` here would drop those files, and ty refuses `..` in one.
+[tool.ty.src]
+exclude = ["tests"]
 
 [tool.ty.analysis]
 allowed-unresolved-imports = ["rasterio", "rasterio.**", "dnfile", "dnfile.**"]
