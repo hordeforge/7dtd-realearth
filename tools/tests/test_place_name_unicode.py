@@ -33,9 +33,9 @@ def test_normalize_place_name_folds_nfd_and_keeps_nfc_idempotent():
 
 def test_city_map_labels_normalizes_names_at_ingestion():
     src = _read("CityMapLabels.cs")
-    assert (
-        "NormalizationForm.FormC" in src
-    ), "CityMapLabels must define the NFC canonical form helper"
+    assert "NormalizationForm.FormC" in src, (
+        "CityMapLabels must define the NFC canonical form helper"
+    )
     # Helper body really normalizes (not a passthrough).
     helper = re.search(
         r"internal static string NormalizePlaceName\(string name\)\s*=>[^;]*"
@@ -93,9 +93,9 @@ def test_pack_file_reads_declare_utf8_encoding():
 def test_seed_place_literals_are_nfc():
     """A non-NFC literal here would fight the normalization contract silently."""
     src = _read("CityMapLabels.cs")
-    assert src == unicodedata.normalize(
-        "NFC", src
-    ), "CityMapLabels.cs contains non-NFC text in seed names or comments"
+    assert src == unicodedata.normalize("NFC", src), (
+        "CityMapLabels.cs contains non-NFC text in seed names or comments"
+    )
 
 
 def test_generated_world_normalizes_pack_settlement_names(tmp_path: Path):

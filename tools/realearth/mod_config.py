@@ -135,8 +135,7 @@ def _read_json_object(path: Path, label: str) -> JsonDict:
         data = json.loads(text)
     except json.JSONDecodeError as exc:
         raise ValueError(
-            f"{label} is not valid JSON ({path}): {exc.msg} at line {exc.lineno} "
-            f"column {exc.colno}"
+            f"{label} is not valid JSON ({path}): {exc.msg} at line {exc.lineno} column {exc.colno}"
         ) from exc
     if not isinstance(data, dict):
         raise ValueError(f"{label} must hold a JSON object, got {type(data).__name__}")

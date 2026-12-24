@@ -41,9 +41,9 @@ def test_load_budget_counts_what_it_refuses_to_print():
     streamer = _read("TileStreamer.cs")
     assert "LoadErrorBudget" in streamer
     stats = _read("TileLoadStats.cs")
-    assert (
-        "public static void Reset()" in stats
-    ), "reinject reset must clear the tile-load counters, including the new times"
+    assert "public static void Reset()" in stats, (
+        "reinject reset must clear the tile-load counters, including the new times"
+    )
     assert "TileLoadStats.Reset()" in _read("ConsoleCmdReInject.cs")
     assert re.search(
         r"static void LogLoadError\(string msg\)\s*\{\s*if \(LoadErrorBudget\.Allow\(\)\)",
@@ -108,9 +108,9 @@ def test_every_log_budget_counts_what_it_refuses_to_print():
             f"{rel} still caps its log lines with a bare counter: "
             "use LogBudget so refused lines stay countable"
         )
-        assert (
-            "Interlocked.Decrement(ref _logBudget)" not in src
-        ), f"{rel} drops refused log lines without counting them; use LogBudget"
+        assert "Interlocked.Decrement(ref _logBudget)" not in src, (
+            f"{rel} drops refused log lines without counting them; use LogBudget"
+        )
     hooks = _read("RuntimeHooks.cs")
     for budget in (
         "ChunkTerrainInject.SuppressedInjectLogLines",
@@ -143,15 +143,15 @@ def test_config_write_failure_is_not_silent():
     # The log may come after bookkeeping (the WriteFailed flag), so read the whole
     # block instead of demanding the log as its first statement. The exception has
     # to come along too: the message names the path, not why the write failed.
-    assert re.search(
-        r"ModLog\.LogWarn\(.*?,\s*ex\)", _block_after(src, catch.end() - 1), re.S
-    ), "a failed default-config write must reach the log with the exception, not be ignored"
+    assert re.search(r"ModLog\.LogWarn\(.*?,\s*ex\)", _block_after(src, catch.end() - 1), re.S), (
+        "a failed default-config write must reach the log with the exception, not be ignored"
+    )
 
 
 def test_tick_path_logs_stay_one_line():
     """A per-tick failure must stay one short line: no stack frames at volume."""
     src = _read("RuntimeHooks.cs")
     for m in re.finditer(r"Log(?:Error|Warn)\((.*?)\);", src, re.S):
-        assert "ex)" not in m.group(1) or "Describe" in m.group(
-            1
-        ), "budgeted tick-path lines must not embed a stack trace"
+        assert "ex)" not in m.group(1) or "Describe" in m.group(1), (
+            "budgeted tick-path lines must not embed a stack trace"
+        )

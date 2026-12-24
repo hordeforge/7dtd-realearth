@@ -44,10 +44,10 @@ def test_export_viewer_copies_rte_tiles(tmp_path: Path):
     assert len(pack_man["tiles"]) >= 2
     assert man["tiles"] == pack_man["tiles"]
     for entry in man["tiles"]:
-        tile = tiles / str(entry["tz"]) / f'{entry["tx"]}.rte'
+        tile = tiles / str(entry["tz"]) / f"{entry['tx']}.rte"
         assert tile.is_file(), f"missing {tile}"
     # nothing beyond the manifest tiles is shipped
-    assert {p.name for p in tiles.rglob("*.rte")} == {f'{e["tx"]}.rte' for e in man["tiles"]}
+    assert {p.name for p in tiles.rglob("*.rte")} == {f"{e['tx']}.rte" for e in man["tiles"]}
 
 
 def _tiny_region(tmp_path: Path) -> Path:
