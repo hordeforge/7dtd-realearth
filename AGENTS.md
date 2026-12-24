@@ -38,7 +38,7 @@ Workspace root guide: [`hordeforge/.github` MODDING_BEST_PRACTICES.md](https://g
 make help
 make setup                 # uv sync tools + check game path
 make test                  # Python tests
-make lint                  # ruff lint and format (tools/, scripts/) + uv check (ty; tools/realearth, scripts/)
+make lint                  # ruff lint and format (tools/, scripts/) + uv check (ty; tools/, scripts/)
 make lint-shell            # ShellCheck over scripts/*.sh
 make lint-yaml             # yamllint over the .github/ workflows
 make test-mp               # multiplayer origin/bubble unit tests
