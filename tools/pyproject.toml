@@ -89,9 +89,6 @@ extend-select = [
 "realearth/viewer_server.py" = ["A002"]
 
 # uv check covers this directory. The Makefiles run ty over ../scripts too: an
-# `include` here would drop those files, and ty refuses `..` in one.
-[tool.ty.src]
-exclude = ["tests"]
-
+# `[tool.ty.src] include` would drop those files, and ty refuses `..` in one.
 [tool.ty.analysis]
 allowed-unresolved-imports = ["rasterio", "rasterio.**", "dnfile", "dnfile.**"]

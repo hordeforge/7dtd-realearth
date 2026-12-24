@@ -35,7 +35,7 @@ help:
 	@echo "  make sample-chunk       Sample Streamed chunk (demo pack)"
 	@echo "  make serve              Web viewer on :8765"
 	@echo "  make lint               ruff lint and format (realearth, tests, ../scripts);"
-	@echo "                          uv check (ty) over realearth/ and scripts/"
+	@echo "                          uv check (ty) over the same files"
 	@echo "  make info               realearth info"
 	@echo "  make clean              pycache / pytest cache"
 	@echo ""

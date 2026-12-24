@@ -1,5 +1,6 @@
 import json
 import unicodedata
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -229,16 +230,21 @@ def pack_bytes(pack: Path) -> dict[str, bytes]:
 def test_rebuild_with_identical_parameters_is_byte_identical(tmp_path: Path):
     """Same inputs, run twice: the pack on disk is the same pack."""
     pack = tmp_path / "pack"
-    kwargs = {
-        "resolution_m": 120.0,
-        "source": "synthetic",
-        "name": "Twice",
-        "max_dim": 256,
-        "also_export_7dtd": False,
-    }
-    build_region(-105.2, 39.6, -104.9, 39.9, pack, **kwargs)
+    build = partial(
+        build_region,
+        -105.2,
+        39.6,
+        -104.9,
+        39.9,
+        resolution_m=120.0,
+        source="synthetic",
+        name="Twice",
+        max_dim=256,
+        also_export_7dtd=False,
+    )
+    build(pack)
     first = pack_bytes(pack)
-    build_region(-105.2, 39.6, -104.9, 39.9, pack, **kwargs)
+    build(pack)
     second = pack_bytes(pack)
     assert first == second
 
@@ -247,17 +253,22 @@ def test_synthetic_seed_is_recorded_and_selects_the_pack(tmp_path: Path):
     """The synthetic source is the pipeline's only randomness. The seed must reach
     the build manifest, else a pack cannot be re-derived from its own provenance,
     and two different seeds must produce two different packs."""
-    kwargs = {
-        "resolution_m": 120.0,
-        "source": "synthetic",
-        "name": "Seeded",
-        "max_dim": 256,
-        "also_export_7dtd": False,
-    }
+    build = partial(
+        build_region,
+        -105.2,
+        39.6,
+        -104.9,
+        39.9,
+        resolution_m=120.0,
+        source="synthetic",
+        name="Seeded",
+        max_dim=256,
+        also_export_7dtd=False,
+    )
     a, b, c = (tmp_path / n for n in ("a", "b", "c"))
-    build_region(-105.2, 39.6, -104.9, 39.9, a, seed=7, **kwargs)
-    build_region(-105.2, 39.6, -104.9, 39.9, b, seed=7, **kwargs)
-    build_region(-105.2, 39.6, -104.9, 39.9, c, seed=8, **kwargs)
+    build(a, seed=7)
+    build(b, seed=7)
+    build(c, seed=8)
 
     recorded = json.loads((a / "build.json").read_text(encoding="utf-8"))
     assert recorded["source_params"]["seed"] == 7

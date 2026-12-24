@@ -81,8 +81,7 @@ REEARTH       := cd $(TOOLS) && $(UV) run --locked python -m realearth.cli
 PYTEST        := cd $(TOOLS) && $(UV) run --locked --extra dev python -m pytest
 # Python gate: ruff (lint and format), ty (types). scripts/ holds the
 # standalone helpers CI also runs. ruff covers realearth, tests and
-# ../scripts; the TY recipes keep the same two scopes (realearth and ../scripts
-# files) so every invocation checks the same modules.
+# ../scripts, and so do the TY recipes.
 PY_SOURCES    := realearth tests ../scripts
 RUFF          := cd $(TOOLS) && $(UV) run --locked --extra dev ruff check $(PY_SOURCES)
 # --config pins discovery: ../scripts has no pyproject.toml above it, so ruff
