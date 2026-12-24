@@ -51,7 +51,7 @@ make check
 
 That is the pre-push gate and it mirrors the `tools` job of
 `.github/workflows/ci.yml` step for step: shellcheck, yamllint, the artifact
-backup/restore drill, the full pytest suite, ruff + black + mypy, and the
+backup/restore drill, the full pytest suite, ruff + uv check, and the
 viewer, webmod and HTML gates. It adds `make build`, which needs the game
 installed. On a machine without the game, run `make check NO_GAME_BUILD=1`,
 which drops the one step CI cannot run either.

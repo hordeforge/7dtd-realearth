@@ -38,7 +38,7 @@ Workspace root guide: [`hordeforge/.github` MODDING_BEST_PRACTICES.md](https://g
 make help
 make setup                 # uv sync tools + check game path
 make test                  # Python tests
-make lint                  # Ruff + black --check (tools/, scripts/) + ty (tools/realearth, scripts/)
+make lint                  # ruff lint and format (tools/, scripts/) + uv check (ty; tools/realearth, scripts/)
 make lint-shell            # ShellCheck over scripts/*.sh
 make lint-yaml             # yamllint over the .github/ workflows
 make test-mp               # multiplayer origin/bubble unit tests
@@ -117,4 +117,4 @@ under `../7dtd-engine-research/` and link back. How to RE:
 
 ## Python type checking
 
-Use `ty` for local Python type checking. Run `uvx ty check` on the relevant paths from the project root, or `uv run ty check` if the project already pins `ty`.
+Use `ty` for local Python type checking. Run `make lint`: `uv check` runs the `ty` that `tools/uv.lock` pins.

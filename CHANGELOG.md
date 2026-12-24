@@ -18,6 +18,7 @@ and the release gate requires both to match the tag (`v<version>`) and a dated
 - Contributors need Bun 1.5: `make viewer-lint` and `make webmod-lint` type check with `bun check`
   and lint with `bun lint` under the same rules, so typescript, oxlint and oxlint-tsgolint leave
   the toolchain lock and the SBOM.
+- `make lint` formats with `ruff format` instead of black and type checks with `uv check` (ty).
 
 ## [0.8.0] - 2026-12-21
 

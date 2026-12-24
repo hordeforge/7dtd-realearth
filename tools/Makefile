@@ -15,8 +15,9 @@ PYTEST := $(UV) run --locked --extra dev python -m pytest
 # Same gate as the repo-root Makefile lint target (which CI also runs): every
 # tool invocation stays on uv.lock, never a fresh resolution.
 RUFF := $(UV) run --locked --extra dev ruff check realearth tests ../scripts
-BLACK := $(UV) run --locked --extra dev black --check --config pyproject.toml realearth tests ../scripts
-TY := $(UV) run --locked --extra dev ty check realearth ../scripts
+FORMAT := $(UV) run --locked --extra dev ruff format --check --config pyproject.toml realearth tests ../scripts
+# uv check covers only this directory, so ../scripts gets its own ty run.
+TY := $(UV) check --locked --preview-features check-command --extra dev && $(UV) run --locked --extra dev ty check ../scripts
 
 help:
 	@echo "RealEarth tools/: Python pipeline"
@@ -33,8 +34,8 @@ help:
 	@echo "  make bake               Bake worlds/RealEarth from demo pack"
 	@echo "  make sample-chunk       Sample Streamed chunk (demo pack)"
 	@echo "  make serve              Web viewer on :8765"
-	@echo "  make lint               ruff + black (realearth, tests, ../scripts);"
-	@echo "                          ty check over realearth/ and scripts/"
+	@echo "  make lint               ruff lint and format (realearth, tests, ../scripts);"
+	@echo "                          uv check (ty) over realearth/ and scripts/"
 	@echo "  make info               realearth info"
 	@echo "  make clean              pycache / pytest cache"
 	@echo ""
@@ -87,7 +88,7 @@ serve:
 
 lint:
 	$(RUFF)
-	$(BLACK)
+	$(FORMAT)
 	$(TY)
 
 info:

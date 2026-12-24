@@ -40,7 +40,7 @@ Tests and gates:
 
 ```bash
 uv run --locked --extra dev python -m pytest
-make lint      # ruff check + black --check + mypy (strict)
+make lint      # ruff check + ruff format --check + uv check (ty)
 # or from the repo root: make -C .. test && make -C .. lint
 ```
 
