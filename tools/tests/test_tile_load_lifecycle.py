@@ -81,9 +81,9 @@ def test_nothing_evaluates_before_the_guarded_region():
     body = _load_body()
     guarded = body.index("\n            try\n")
     assert body.index("CdnTilePolicy.TileUrl") > guarded
-    assert (
-        body.index("Stopwatch.StartNew()") < guarded
-    ), "the stopwatch is allocation-free and cannot throw; only the url resolve moved"
+    assert body.index("Stopwatch.StartNew()") < guarded, (
+        "the stopwatch is allocation-free and cannot throw; only the url resolve moved"
+    )
 
 
 def test_load_returns_its_slot_on_every_exit_path():
@@ -94,9 +94,9 @@ def test_load_returns_its_slot_on_every_exit_path():
     tail = body[body.rindex("finally") :]
     assert "_asyncLoadSlots.Remove(key)" in tail
     assert "_loadInFlight.Remove(key)" in tail
-    assert (
-        "MarkMiss" in body and "return;" in body
-    ), "early returns must be inside the guarded region"
+    assert "MarkMiss" in body and "return;" in body, (
+        "early returns must be inside the guarded region"
+    )
 
 
 def test_streamer_releases_its_http_client():

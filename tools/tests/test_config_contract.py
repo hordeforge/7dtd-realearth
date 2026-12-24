@@ -95,9 +95,9 @@ def test_lazy_reflection_resolve_publishes_last():
         guard = src.index("if (_resolved) return;")
         catch = src.index("catch (Exception ex)", guard)
         publish = src.index("_resolved = true;", catch)
-        assert (
-            guard < catch < publish
-        ), f"{rel}: _resolved must be set after the resolve body, never before it"
+        assert guard < catch < publish, (
+            f"{rel}: _resolved must be set after the resolve body, never before it"
+        )
         assert src.index(marker) > 0
 
 
@@ -110,9 +110,9 @@ def test_no_shell_script_embeds_python():
     """
     for path in sorted((ROOT / "scripts").glob("*.sh")):
         src = path.read_text(encoding="utf-8")
-        assert not re.search(
-            r"python3?\s+(-c|-\s*<<)", src
-        ), f"{path.name} embeds python; call a realearth module instead"
+        assert not re.search(r"python3?\s+(-c|-\s*<<)", src), (
+            f"{path.name} embeds python; call a realearth module instead"
+        )
 
 
 def test_height_pack_install_ships_stocksafe_off():
@@ -124,9 +124,9 @@ def test_height_pack_install_ships_stocksafe_off():
         "(unexpanded engines must hit the loud ExpandProductGuard, not compress)"
     )
     for path in sorted((ROOT / "scripts").glob("*.sh")):
-        assert "EngineHeightStockSafe=true" not in path.read_text(
-            encoding="utf-8"
-        ), f"{path.name} forces EngineHeightStockSafe=true (not product)"
+        assert "EngineHeightStockSafe=true" not in path.read_text(encoding="utf-8"), (
+            f"{path.name} forces EngineHeightStockSafe=true (not product)"
+        )
 
 
 def test_install_script_validates_map_mode():
@@ -212,15 +212,15 @@ def test_missing_config_is_reported_not_silent():
     looks configured.
     """
     cfg_src = _read("Source/RealEarth/RealEarthConfig.cs")
-    assert (
-        "public static LoadResult Load(string path)" in cfg_src
-    ), "Load must return a result that says the values came from built-in defaults"
+    assert "public static LoadResult Load(string path)" in cfg_src, (
+        "Load must return a result that says the values came from built-in defaults"
+    )
     assert "public bool SynthesizedDefaults { get; }" in cfg_src
     api = _read("Source/RealEarth/ModApi.cs")
     assert "RealEarthConfig.Load(configPath);" in api
-    assert (
-        "loadedConfig.SynthesizedDefaults" in api
-    ), "InitMod must warn when it is running built-in config defaults"
+    assert "loadedConfig.SynthesizedDefaults" in api, (
+        "InitMod must warn when it is running built-in config defaults"
+    )
     assert api.index("RealEarthConfig.Load(configPath);") < api.index(
         "loadedConfig.SynthesizedDefaults"
     ), "the synthesized-defaults warning must fire right after the load"

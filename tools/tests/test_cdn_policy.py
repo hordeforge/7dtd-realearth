@@ -49,7 +49,7 @@ def tile_url(cdn_base: str | None, tx: int, tz: int) -> str | None:
         return None
     if not host:
         return None
-    return f"https://{host}{trimmed[len('https://' + host):]}/tiles/{tz}/{tx}.rte"
+    return f"https://{host}{trimmed[len('https://' + host) :]}/tiles/{tz}/{tx}.rte"
 
 
 def test_tile_url_https_only():

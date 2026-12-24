@@ -40,9 +40,9 @@ def test_tick_slide_gates_claim_scan_behind_recentering():
     body = m.group("body")
     needs = body.index("NeedsRecentering")
     claims = body.index("HasLandClaims")
-    assert (
-        needs < claims
-    ), "HasLandClaims must be gated behind the cheap NeedsRecentering band check"
+    assert needs < claims, (
+        "HasLandClaims must be gated behind the cheap NeedsRecentering band check"
+    )
 
 
 def test_estimate_player_count_is_ttl_cached():
@@ -77,9 +77,9 @@ def test_fill_chunk_columns_fuses_height_and_landcover_sample():
         "\n        /// <summary>",
     )
     assert "SampleColumnInt" in body, "fused fill must use SampleColumnInt"
-    assert "SampleGameHeightIntExplicit" not in body.replace(
-        "SampleColumnInt", ""
-    ), "streamed branch must not rescan via the height-only path"
+    assert "SampleGameHeightIntExplicit" not in body.replace("SampleColumnInt", ""), (
+        "streamed branch must not rescan via the height-only path"
+    )
     # Engine-height branch keeps dedicated fills.
     assert "FillChunkHeightsInt" in body
     assert "FillChunkLandcover" in body
@@ -142,18 +142,18 @@ def test_cdn_tile_decode_precedes_durable_publish():
         r"void TryLoadCdnSync\(int tx, int tz, string path, long key, string url\)",
         "\n        /// <summary>\n        /// Durable publish",
     )
-    assert sync.index("RteTile.Decode") < sync.index(
-        "PublishTileBytes"
-    ), "sync CDN path must decode-validate before publishing to disk"
+    assert sync.index("RteTile.Decode") < sync.index("PublishTileBytes"), (
+        "sync CDN path must decode-validate before publishing to disk"
+    )
     fire = _method_body(
         src,
         r"async Task LoadTileFireAndForget\(int tx, int tz, string path, long key, bool fromCdn\)",
         "\n        /// <summary>",
     )
     cdn_branch = fire[: fire.index("else")]
-    assert cdn_branch.index("RteTile.Decode") < cdn_branch.index(
-        "PublishTileBytes"
-    ), "async CDN path must decode-validate before publishing to disk"
+    assert cdn_branch.index("RteTile.Decode") < cdn_branch.index("PublishTileBytes"), (
+        "async CDN path must decode-validate before publishing to disk"
+    )
 
 
 def test_per_tick_throttles_run_on_the_injected_clock():
@@ -172,9 +172,9 @@ def test_per_tick_throttles_run_on_the_injected_clock():
         assert "TickNow()" in body, f"{rel}: throttle does not read the injected clock"
         # One occurrence, the seam's own default; any other is a raw wall-clock read.
         code = re.sub(r"///.*|//.*", "", src)
-        assert (
-            code.count("Environment.TickCount") == 1
-        ), f"{rel}: raw Environment.TickCount left in a time-driven decision"
+        assert code.count("Environment.TickCount") == 1, (
+            f"{rel}: raw Environment.TickCount left in a time-driven decision"
+        )
 
 
 def test_raw_wall_clock_reads_only_appear_as_seam_defaults():

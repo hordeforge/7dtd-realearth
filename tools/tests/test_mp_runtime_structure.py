@@ -240,9 +240,9 @@ def test_poi_chunk_key_is_built_in_one_place():
     src = _read("RuntimePoiInject.cs")
     key = re.search(r"static string ChunkKey\(int chunkX, int chunkZ\)", src)
     assert key, "ChunkKey helper not found"
-    assert (
-        src.count("ChunkKey(") == 3
-    ), "every chunk key must go through ChunkKey (helper + 2 call sites)"
+    assert src.count("ChunkKey(") == 3, (
+        "every chunk key must go through ChunkKey (helper + 2 call sites)"
+    )
     for body_name in ("TickPlayer", "OnChunkGenerated"):
         m = re.search(rf"{body_name}\([^)]*\)\s*\{{(?P<body>.*?)\n        \}}", src, re.S)
         assert m, f"{body_name} not found"

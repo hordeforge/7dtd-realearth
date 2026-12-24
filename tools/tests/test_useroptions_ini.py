@@ -41,11 +41,7 @@ def test_second_run_changes_nothing(tmp_path) -> None:
     # or section, and exactly one survives under [General].
     assert after_one.count("DiscordDisabled=true") == 1
     assert after_one == (
-        "[General]\n"
-        "DiscordDisabled=true\n"
-        "PlayerName=Server\n"
-        "ResolutionWidth=1920\n"
-        "[Other]\n"
+        "[General]\nDiscordDisabled=true\nPlayerName=Server\nResolutionWidth=1920\n[Other]\n"
     )
 
 
@@ -78,11 +74,7 @@ def test_crlf_file_stays_crlf(tmp_path) -> None:
 
     assert b"\n" not in once.replace(b"\r\n", b"")
     assert once.decode("utf-8").replace("\r\n", "\n") == (
-        "[General]\n"
-        "DiscordDisabled=true\n"
-        "PlayerName=Server\n"
-        "ResolutionWidth=1920\n"
-        "[Other]\n"
+        "[General]\nDiscordDisabled=true\nPlayerName=Server\nResolutionWidth=1920\n[Other]\n"
     )
     assert path.read_bytes() == once
 

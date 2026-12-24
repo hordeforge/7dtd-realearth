@@ -108,9 +108,9 @@ def test_install_script_publishes_instead_of_deleting_the_live_folder() -> None:
     # Everything else must keep the world it replaces.
     prune = [line for line in code if "-mtime" in line or "_TRASH_DAYS" in line]
     code = [line for line in code if line not in prune]
-    assert not [
-        line for line in code if "rm -rf" in line
-    ], "install_generated_world must keep the world it replaces, never delete it"
+    assert not [line for line in code if "rm -rf" in line], (
+        "install_generated_world must keep the world it replaces, never delete it"
+    )
 
 
 def test_generated_world_install_keeps_the_replaced_world(tmp_path: Path) -> None:
@@ -295,6 +295,6 @@ def test_height_test_trash_entries_are_stamped_before_the_prune() -> None:
     move = next(i for i, line in enumerate(code) if line.strip() == 'mv "$sv" "$aside"')
     prune = next(i for i, line in enumerate(code) if "-mtime" in line)
     assert move < prune
-    assert any(
-        'touch "$aside"' in line for line in code[move:prune]
-    ), "the trash entry must be touched between the move and the -mtime prune"
+    assert any('touch "$aside"' in line for line in code[move:prune]), (
+        "the trash entry must be touched between the move and the -mtime prune"
+    )

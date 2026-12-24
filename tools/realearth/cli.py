@@ -48,8 +48,7 @@ def _read_json(path: Path, label: str) -> JsonDict:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise click.ClickException(
-            f"{label} is not valid JSON ({path}): {exc.msg} at line {exc.lineno} "
-            f"column {exc.colno}"
+            f"{label} is not valid JSON ({path}): {exc.msg} at line {exc.lineno} column {exc.colno}"
         ) from exc
     except OSError as exc:
         raise click.ClickException(f"cannot read {label} ({path}): {exc.strerror}") from exc
@@ -157,8 +156,7 @@ def verify_build_cmd(pack: str) -> None:
     seed = (b.get("source_params") or {}).get("seed")
     replay = f", seed {seed} (replay with --seed {seed})" if seed is not None else ""
     click.echo(
-        f"build.json ok (schema v1, tool {b.get('tool_version')}, "
-        f"source {b.get('source')}{replay})"
+        f"build.json ok (schema v1, tool {b.get('tool_version')}, source {b.get('source')}{replay})"
     )
 
 
